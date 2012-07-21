@@ -155,7 +155,6 @@ class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
         ok($ret);
         is(1,$authors->size());
 
-
         $authors = new \tests\AuthorCollection;
         $authors->where()
                 ->equal( 'confirmed', true);
@@ -163,7 +162,6 @@ class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
         ok($ret);
         is(1,$authors->size());
     }
-
 
 }
 
