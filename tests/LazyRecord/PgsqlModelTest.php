@@ -1,9 +1,9 @@
 <?php
-use LazyRecord\Schema\SqlBuilder;
+use LazyRecord\SqlBuilder;
 
 class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
 {
-    public $dsn = 'pgsql:dbname=lazy_test';
+    public $dsn = 'pgsql:dbname=testing';
 
     public $schemaPath = 'tests/schema';
 
@@ -19,10 +19,10 @@ class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
         );
     }
 
-	function testCRUD()
-	{
+    function testCRUD()
+    {
         $author = new \tests\Author;
-        ok( $author->_schema );
+        ok( $author->schema );
 
         $ret = $author->create(array());
 
@@ -93,10 +93,10 @@ class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
             'identity' => 'zz',
         ));
         ok( $id = $record->id );
-        ok( $record->_result->id );
-        ok( $record->_result->success );
+        ok( $record->results[0]->id );
+        ok( $record->results[0]->success );
 
-        $record = \tests\Author::load( (int) $record->_result->id );
+        $record = \tests\Author::load( (int) $record->results[0]->id );
         ok( $record );
         ok( $record->id );
 
@@ -126,8 +126,42 @@ class PgsqlModelTest extends PHPUnit_Framework_ModelTestCase
                 ->equal('name','Rename')
             ->back()->execute();
         ok( $ret->success );
-	}
+    }
 
+
+    public function testBooleanCondition() 
+    {
+        $a = new \tests\Author;
+        $ret = $a->create(array(
+            'name' => 'a',
+            'email' => 'a@a',
+            'identity' => 'a',
+            'confirmed' => false,
+        ));
+        $this->resultOK(true,$ret);
+
+        $ret = $a->create(array(
+            'name' => 'b',
+            'email' => 'b@b',
+            'identity' => 'b',
+            'confirmed' => true,
+        ));
+        $this->resultOK(true,$ret);
+
+        $authors = new \tests\AuthorCollection;
+        $authors->where()
+                ->equal( 'confirmed', false);
+        $ret = $authors->fetch();
+        ok($ret);
+        is(1,$authors->size());
+
+        $authors = new \tests\AuthorCollection;
+        $authors->where()
+                ->equal( 'confirmed', true);
+        $ret = $authors->fetch();
+        ok($ret);
+        is(1,$authors->size());
+    }
 
 }
 
