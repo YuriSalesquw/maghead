@@ -27,6 +27,14 @@ class WineSchemaProxy extends RuntimeSchema
           'isa' => 'int',
         ),
     ),
+  'category_id' => array( 
+      'name' => 'category_id',
+      'attributes' => array( 
+          'type' => 'text',
+          'isa' => 'str',
+          'refer' => 'tests\\WineCategory',
+        ),
+    ),
   'id' => array( 
       'name' => 'id',
       'attributes' => array( 
@@ -41,6 +49,7 @@ class WineSchemaProxy extends RuntimeSchema
   'id',
   'name',
   'years',
+  'category_id',
 );
         $this->primaryKey      = 'id';
         $this->table           = 'wines';
@@ -48,6 +57,15 @@ class WineSchemaProxy extends RuntimeSchema
         $this->collectionClass = 'tests\\WineCollection';
         $this->label           = 'Wine';
         $this->relations       = array( 
+  'category' => \LazyRecord\Schema\Relationship::__set_state(array( 
+  'data' => array( 
+      'type' => 4,
+      'self_schema' => 'LazyRecord\\Schema\\DynamicSchemaDeclare',
+      'self_column' => 'category_id',
+      'foreign_schema' => 'tests\\WineCategory',
+      'foreign_column' => 'id',
+    ),
+)),
 );
         $this->readSourceId    = 'default';
         $this->writeSourceId    = 'default';
