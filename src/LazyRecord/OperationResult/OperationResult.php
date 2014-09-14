@@ -6,7 +6,6 @@ class OperationResult
 {
     public $id;
 
-
     /**
      * @var boolean Success or fail.
      */
@@ -41,6 +40,10 @@ class OperationResult
      * @var array Variables that built from SQL Query Builder
      */
     public $vars;
+
+    public $code;
+
+    public $exception;
 
     public function __construct($message = null, $extra = array() )
     {
@@ -84,16 +87,29 @@ class OperationResult
         }
     }
 
-    public function __toString() {
-        $msg = $this->message . "\n";
-        if( $this->exception ) {
-            $msg .= ' Exception:' . $this->exception->getMessage() . "\n";
-            if( $this->sql ) {
-                $msg .= ' SQL:' . $this->sql . "\n";
+    public function __toString()
+    {
+        $str = '';
+
+        if( $this->code )
+            $str .= '[' . $this->code . ']';
+
+        $str .= ' ' . $this->message;
+        if( $this->exception ) 
+            $str .= "\nException: " . $this->exception->__toString();
+        if( $this->sql )
+            $str .= "\nSQL: " . $this->sql;
+        if( $this->vars )
+            $str .= "\nVars: " . print_r($this->vars,true);
+        if( $this->validations ) {
+            $str .= "\nValidations: ";
+            foreach( $this->validations as $v ) {
+                $str .= sprintf("\n\t%s) %s: %s", $v->valid ? 'Valid' : 'Invalid', $v->field, $v->message);
             }
         }
-        return $msg;
+        return $str;
     }
+
 }
 
 
