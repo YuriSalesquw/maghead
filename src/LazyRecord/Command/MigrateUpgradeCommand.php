@@ -18,25 +18,14 @@ class MigrateUpgradeCommand extends BaseCommand
     public function options($opts) 
     {
         parent::options($opts);
-        $opts->add('U|upgrade-diff','Run upgrade from schema diff');
     }
 
     public function execute() {
         $dsId = $this->getCurrentDataSourceId();
-        if ($this->options->{'upgrade-diff'}) {
-            $this->logger->info( "Loading schema objects..." );
-            $finder = new SchemaFinder;
-            $finder->paths = $this->config->getSchemaPaths() ?: array();
-            $finder->find();
-            $schemas = $finder->getSchemas();
-            $runner = new MigrationRunner($dsId);
-            $runner->runUpgradeAutomatically($schemas);
-        } else {
-            $runner = new MigrationRunner($dsId);
-            $runner->load('db/migrations');
-            $this->logger->info('Running migration scripts to upgrade...');
-            $runner->runUpgrade();
-        }
+        $runner = new MigrationRunner($dsId);
+        $runner->load('db/migrations');
+        $this->logger->info('Running migration scripts to upgrade...');
+        $runner->runUpgrade();
         $this->logger->info('Done.');
     }
 
