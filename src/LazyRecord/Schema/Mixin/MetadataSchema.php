@@ -4,6 +4,8 @@ use LazyRecord\Schema\MixinSchemaDeclare;
 use LazyRecord\Schema;
 use DateTime;
 
+trigger_error("Deprecated class, please use MetadataMixinSchema instead.", E_USER_DEPRECATED);
+
 class MetadataSchema extends MixinSchemaDeclare
 {
     public function schema()
