@@ -30,15 +30,9 @@ class CreateCommand extends BaseCommand
 
         $dsn->removeAttribute('dbname');
 
-        $this->logger->info($dsn->__toString());
+        $this->logger->debug("Connection DSN: " . $dsn);
 
         $pdo = new PDO($dsn, @$ds['user'], @$ds['pass'], @$ds['connection_options']);
-
-        /*
-        $q = new DropDatabaseQuery('test123123');
-        $q->ifExists();
-        $this->assertQuery($q);
-         */
 
         $q = new CreateDatabaseQuery($dbName);
         if (isset($ds['charset'])) {
@@ -56,7 +50,7 @@ class CreateCommand extends BaseCommand
             $this->logger->error("$statusCode:$errorCode $message");
             return false;
         }
-        $this->logger->info('Database created');
+        $this->logger->info('Database created successfully.');
     }
 
 }
