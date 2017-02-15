@@ -47,10 +47,10 @@ class PthreadQueryMapperTest extends ModelTestCase
 
         $mapping = $shardManager->getShardMapping('M_store_id');
 
-        $shards = $shardManager->getShards('M_store_id');
+        $shards = $shardManager->getShardsOf('M_store_id');
         $this->assertNotEmpty($shards);
 
-        $dispatcher = $shardManager->createShardDispatcher('M_store_id');
+        $dispatcher = $shardManager->createShardDispatcherOf('M_store_id');
 
         $g1 = $shards['group1'];
         $repo1 = $g1->createRepo('StoreApp\\Model\\OrderRepo');
