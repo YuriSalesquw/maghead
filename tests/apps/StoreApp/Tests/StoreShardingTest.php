@@ -39,19 +39,7 @@ class StoreShardingTest extends ModelTestCase
             'sharding' => [
                 'mappings' => [
                     // shard by hash
-                    'M_store_id' => [
-                        'tables' => ['orders'], // This is something that we will define in the schema.
-                        'key' => 'store_id',
-                        'shards' => [ 's1', 's2' ],
-                        'chunks' => [
-                            'c1' => [ 'shard' => 's1' ],
-                            'c2' => [ 'shard' => 's2' ],
-                        ],
-                        'hash' => [
-                            'target1' => 'c1',
-                            'target2' => 'c2',
-                        ],
-                    ],
+                    'M_store_id' => \StoreApp\Model\StoreShardMapping::config(),
                     'M_created_at' => [
                         'key' => 'created_at',
                         'tables' => ['orders'], // This is something that we will define in the schema.
